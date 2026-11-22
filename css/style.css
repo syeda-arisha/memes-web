@@ -1,0 +1,593 @@
+/* ============================================================
+   GLOBAL RESET & VARIABLES
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --purple: #8e2de2;
+  --pink: #ff2d78;
+  --orange: #ff8a00;
+  --blue: #4facfe;
+  --teal: #00f2c3;
+  --glass: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --text-light: #ffffff;
+  --text-dim: rgba(255, 255, 255, 0.75);
+  --shadow: 0 8px 32px rgba(31, 38, 135, 0.25);
+  --radius: 18px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #8e2de2, #ff2d78, #ff8a00, #4facfe, #00f2c3);
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite;
+  color: var(--text-light);
+  overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; border: none; }
+input, textarea { font-family: inherit; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--glass-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  animation: fadeDown 0.6s ease;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.navbar .logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar .logo span {
+  background: linear-gradient(90deg, #fff, #ffe1f0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn {
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-light);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.btn-solid {
+  background: var(--text-light);
+  color: #8e2de2;
+}
+
+.btn-solid:hover {
+  background: #ffe1f0;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn-danger {
+  background: rgba(255, 45, 120, 0.9);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #ff2d78;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 45, 120, 0.4);
+}
+
+/* ============================================================
+   LAYOUT / CONTAINERS
+   ============================================================ */
+.page-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.hero-text {
+  text-align: center;
+  margin-bottom: 36px;
+  animation: fadeUp 0.7s ease;
+}
+
+.hero-text h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.hero-text p {
+  color: var(--text-dim);
+  font-size: 1rem;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   AUTH FORMS (login / signup)
+   ============================================================ */
+.auth-wrapper {
+  min-height: calc(100vh - 90px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 40px 36px;
+  box-shadow: var(--shadow);
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.auth-card h2 {
+  text-align: center;
+  margin-bottom: 26px;
+  font-size: 1.7rem;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-light);
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #fff, #ffe1f0);
+  color: #8e2de2;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-top: 8px;
+  transition: var(--transition);
+}
+
+.auth-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.auth-switch a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.auth-error {
+  background: rgba(255, 45, 120, 0.25);
+  border: 1px solid rgba(255, 45, 120, 0.6);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  display: none;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* ============================================================
+   CREATE POST PAGE
+   ============================================================ */
+.create-card {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  animation: popIn 0.5s ease;
+}
+
+.create-card textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.image-drop {
+  border: 2px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 14px;
+  padding: 26px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.image-drop:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.image-drop input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.image-drop p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+#imagePreview {
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: 12px;
+  margin-top: 14px;
+  display: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.upload-progress-bar {
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.2);
+  margin-top: 12px;
+  overflow: hidden;
+  display: none;
+}
+
+.upload-progress-bar > div {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff8a00, #ff2d78);
+  transition: width 0.3s ease;
+}
+
+/* ============================================================
+   FEED / POST CARDS
+   ============================================================ */
+#feed {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.post-card {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  animation: fadeUp 0.5s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.post-meta strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.post-meta span {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.post-text {
+  font-size: 1rem;
+  line-height: 1.55;
+  margin-bottom: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.post-image {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  max-height: 480px;
+  object-fit: cover;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.post-image:hover {
+  transform: scale(1.015);
+  filter: brightness(1.05);
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 14px;
+}
+
+.reaction-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.reaction-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px) scale(1.05);
+}
+
+.reaction-btn.active-like {
+  background: linear-gradient(90deg, #00f2c3, #4facfe);
+  color: #0b2b3c;
+}
+
+.reaction-btn.active-dislike {
+  background: linear-gradient(90deg, #ff8a00, #ff2d78);
+  color: #fff;
+}
+
+.reaction-btn svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s ease;
+}
+
+.reaction-btn:active svg {
+  transform: scale(1.3);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-dim);
+  animation: fadeUp 0.6s ease;
+}
+
+.empty-state svg {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+.loader {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   FLOATING ACTION BUTTON (mobile create post)
+   ============================================================ */
+.fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--orange));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(255, 45, 120, 0.5);
+  transition: var(--transition);
+  z-index: 90;
+}
+
+.fab:hover {
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 14px 34px rgba(255, 45, 120, 0.6);
+}
+
+.fab svg {
+  width: 26px;
+  height: 26px;
+  color: #fff;
+}
+
+/* ============================================================
+   TOAST NOTIFICATIONS
+   ============================================================ */
+.toast {
+  position: fixed;
+  top: 90px;
+  right: 24px;
+  background: rgba(20, 20, 30, 0.9);
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  font-size: 0.9rem;
+  z-index: 200;
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toast.show {
+  transform: translateX(0);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 14px 18px;
+  }
+  .navbar .logo {
+    font-size: 1.25rem;
+  }
+  .btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+  .page-container {
+    padding: 24px 14px 90px;
+  }
+  .hero-text h1 {
+    font-size: 1.6rem;
+  }
+  .auth-card {
+    padding: 30px 22px;
+  }
+}

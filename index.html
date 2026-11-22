@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anon Posts — Share Freely, Anonymously</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🎭 <span>Anon Posts</span></div>
+    <ul class="nav-links" id="navLinks">
+      <!-- Filled dynamically by auth.js -->
+    </ul>
+  </nav>
+
+  <main class="page-container">
+    <div class="hero-text">
+      <h1>What's on everyone's mind?</h1>
+      <p>Every post here is 100% anonymous. Just thoughts, pictures, and honesty.</p>
+    </div>
+
+    <div id="loader" class="loader">
+      <div class="spinner"></div>
+    </div>
+
+    <div id="feed"></div>
+  </main>
+
+  <a href="create-post.html" class="fab" title="Create Post">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+    </svg>
+  </a>
+
+  <!-- Firebase SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/feed.js"></script>
+</body>
+</html>
